@@ -203,37 +203,7 @@
         <path strokeLinecap="round" strokeLinejoin="round" d="M3 6l9-4 9 4M3 6v14a2 2 0 002 2h14a2 2 0 002-2V6M3 6l9 6 9-6" />
       </svg>
     );
-
-    // --- PODCAST EPISODES DATA ---
-    const PODCAST_EPISODES = [
-      {
-        id: 'ep1',
-        number: 'Episode 01',
-        title: 'Beyond the Statistics: When Police Desks Turn Away Victims',
-        duration: '24 min',
-        date: 'October 14, 2026',
-        description: 'An in-depth investigative audio feature examining why over 70% of domestic threat reports are dismissed at local police stations across Lagos and Abuja.',
-        audioUrl: 'https://actions.google.com/sounds/v1/ambiences/rain_heavy.ogg'
-      },
-      {
-        id: 'ep2',
-        number: 'Episode 02',
-        title: 'Digital Stalking & The VAPP Act Implementation Gap',
-        duration: '31 min',
-        date: 'October 21, 2026',
-        description: 'Legal experts and investigators discuss the enforcement hurdles of the Violence Against Persons Prohibition (VAPP) Act in Nigerian states.',
-        audioUrl: 'https://actions.google.com/sounds/v1/ambiences/office_ambience.ogg'
-      },
-      {
-        id: 'ep3',
-        number: 'Episode 03',
-        title: 'Breaking the Silence: Community Networks & Safe Havens',
-        duration: '19 min',
-        date: 'October 28, 2026',
-        description: 'Survivors and civil society leaders share actionable strategies on building early intervention circles before physical threats escalate.',
-        audioUrl: 'https://actions.google.com/sounds/v1/weather/rain_heavy_wind.ogg'
-      }
-    ];
+    
 
     // --- CHARACTERS ---
     const CHARACTERS = [
@@ -769,7 +739,7 @@
                       >
                         <FileText className="w-5 h-5 text-dp-blue group-hover:text-white mb-1.5" />
                         <h4 className="font-heading font-bold text-xs text-dp-navy group-hover:text-white">Data Story</h4>
-                        <p className="text-[10px] text-dp-mutedText group-hover:text-slate-200 mt-0.5">VAPP audit report</p>
+                        <p className="text-[10px] text-dp-mutedText group-hover:text-slate-200 mt-0.5"></p>
                       </button>
 
                       <button
@@ -781,100 +751,6 @@
                         <p className="text-[10px] text-dp-mutedText group-hover:text-slate-200 mt-0.5">Exhibition film</p>
                       </button>
                     </div>
-                  </div>
-                </div>
-
-              </div>
-            )}
-
-            {/* ==================== PODCAST EPISODES PLAYER ==================== */}
-            {currentRoute === 'podcast' && (
-              <div className="space-y-8 py-4">
-                <div className="text-center space-y-2 border-b border-dp-border pb-6">
-                  <span className="text-xs font-mono text-dp-blue tracking-widest uppercase font-bold">
-                    Dataphyte Audio Series
-                  </span>
-                  <h2 className="text-3xl font-heading font-extrabold text-dp-navy">
-                    The X and Y Convos Podcast
-                  </h2>
-                  <p className="text-xs sm:text-sm text-dp-mutedText max-w-xl mx-auto">
-                    Listen to conversations on gender and equality.
-                  </p>
-                </div>
-
-                <div className="bg-white border border-dp-border rounded-3xl p-6 sm:p-8 shadow-sm flex flex-col md:flex-row items-center justify-between gap-6">
-                  <div className="space-y-2 text-center md:text-left">
-                    <span className="text-xs font-mono text-dp-blue bg-dp-lightBlue px-3 py-1 rounded-full uppercase tracking-wider font-bold">
-                      {activeEpisode.number} · {activeEpisode.duration}
-                    </span>
-                    <h3 className="text-xl sm:text-2xl font-heading font-bold text-dp-navy">
-                      {activeEpisode.title}
-                    </h3>
-                    <p className="text-xs text-dp-mutedText max-w-xl leading-relaxed">
-                      {activeEpisode.description}
-                    </p>
-                  </div>
-
-                  <div className="flex items-center space-x-4">
-                    <button
-                      onClick={() => {
-                        setIsPlayingPodcast(!isPlayingPodcast);
-                        if (!isPlayingPodcast) {
-                          if (audioRef.current) audioRef.current.play().catch(() => {});
-                        } else {
-                          if (audioRef.current) audioRef.current.pause();
-                        }
-                      }}
-                      className="w-16 h-16 rounded-full bg-dp-navy hover:bg-dp-blue text-white flex items-center justify-center shadow-lg transition transform hover:scale-105"
-                    >
-                      {isPlayingPodcast ? <Pause className="w-7 h-7" /> : <Play className="w-7 h-7 ml-1" />}
-                    </button>
-                    <audio 
-                      ref={audioRef} 
-                      src={activeEpisode.audioUrl} 
-                      onEnded={() => setIsPlayingPodcast(false)}
-                    />
-                  </div>
-                </div>
-
-                <div className="space-y-4">
-                  <h4 className="text-sm font-heading font-bold text-dp-navy uppercase tracking-wider">Available Episodes</h4>
-                  <div className="grid grid-cols-1 gap-4">
-                    {PODCAST_EPISODES.map((ep) => {
-                      const isSelected = activeEpisode.id === ep.id;
-                      return (
-                        <div
-                          key={ep.id}
-                          onClick={() => {
-                            setActiveEpisode(ep);
-                            setIsPlayingPodcast(true);
-                          }}
-                          className={`p-5 rounded-2xl border cursor-pointer transition flex items-center justify-between bg-white ${
-                            isSelected ? 'border-dp-blue shadow-sm bg-dp-lightBlue/30' : 'border-dp-border hover:border-dp-navy'
-                          }`}
-                        >
-                          <div className="flex items-center space-x-4">
-                            <div className={`w-10 h-10 rounded-xl flex items-center justify-center font-bold text-xs ${
-                              isSelected ? 'bg-dp-blue text-white' : 'bg-dp-lightBlue text-dp-blue'
-                            }`}>
-                              <Mic className="w-5 h-5" />
-                            </div>
-                            <div>
-                              <span className="text-[10px] font-mono text-dp-mutedText block">{ep.number} · {ep.date}</span>
-                              <h5 className="font-heading font-bold text-sm text-dp-navy">{ep.title}</h5>
-                              <p className="text-xs text-dp-mutedText line-clamp-1 mt-0.5">{ep.description}</p>
-                            </div>
-                          </div>
-
-                          <div className="flex items-center space-x-2 text-xs font-bold text-dp-blue">
-                            <span className="hidden sm:inline">{ep.duration}</span>
-                            <div className="w-8 h-8 rounded-full bg-dp-lightBlue flex items-center justify-center">
-                              {isSelected && isPlayingPodcast ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5 ml-0.5" />}
-                            </div>
-                          </div>
-                        </div>
-                      );
-                    })}
                   </div>
                 </div>
 
