@@ -243,7 +243,7 @@
         age: 20,
         occupation: 'University Student',
         location: 'Unilag Hostel, Lagos',
-        blurb: 'An ambitious economics student whose partner gradually isolates and calls it love.',
+        blurb: 'Chioma is an ambitious economics student whose partner gradually isolates her and calls it love. This eventually leads to her death. See how their conversations went before her death. ',
         avatarBg: 'bg-dp-blue text-white',
         initialPressure: { school: 15, friends: 10 }
       },
@@ -253,7 +253,7 @@
         age: 31,
         occupation: 'Corporate Financial Analyst',
         location: 'Maitama, Abuja',
-        blurb: 'A corporate executive married to a highly controlling spouse who threatens her career.',
+        blurb: 'A corporate executive married to a highly controlling spouse who threatens her career. See how she faced violence in her home and how the people around her supported or failed her.',
         avatarBg: 'bg-dp-blue text-white',
         initialPressure: { work: 20, family: 10 }
       },
@@ -673,25 +673,6 @@
                 <span>Data Story</span>
               </button>
 
-              {/* NEW NAVIGATION BUTTON FOR DOCUMENTARY / EXHIBITION */}
-              <button
-                onClick={() => setCurrentRoute('documentary')}
-                className={`px-3 py-2 rounded-lg transition flex items-center space-x-1.5 ${
-                  currentRoute === 'documentary' ? 'bg-dp-lightBlue text-dp-blue font-bold' : 'text-dp-mutedText hover:text-dp-navy'
-                }`}
-              >
-                <Video className="w-4 h-4" />
-                <span>Documentary / Exhibition</span>
-              </button>
-
-              <button
-                onClick={() => setDisclaimerOpen(true)}
-                className="px-3 py-2 rounded-lg border border-dp-border text-dp-navy hover:bg-slate-50 font-medium transition flex items-center space-x-1.5"
-              >
-                <AlertTriangle className="w-4 h-4 text-dp-crimson" />
-                <span className="hidden sm:inline">Disclaimer</span>
-              </button>
-
               <button
                 onClick={() => setSupportModalOpen(true)}
                 className="px-3.5 py-2 rounded-lg bg-dp-navy hover:bg-dp-blue text-white font-bold transition flex items-center space-x-1.5 shadow-sm"
@@ -806,135 +787,6 @@
               </div>
             )}
 
-            {/* ==================== DOCUMENTARY / EXHIBITION ==================== */}
-            {currentRoute === 'documentary' && (
-              <div className="max-w-4xl mx-auto space-y-8 py-4">
-                <div className="text-center space-y-3 border-b border-dp-border pb-6">
-                  <span className="text-xs font-mono text-dp-blue uppercase tracking-widest font-bold">
-                    Documentary & Exhibition
-                  </span>
-                  <h2 className="text-3xl sm:text-4xl font-heading font-extrabold text-dp-navy">
-                   The Joy of Being a Woman vs. The Reality
-                  </h2>
-                  <p className="text-xs sm:text-sm text-dp-mutedText max-w-xl mx-auto">
-                    An investigative documentary short film and interactive photo exhibition exploring systemic failures and civil society response in Nigeria.
-                  </p>
-                </div>
-
-                <div className="bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden shadow-xl aspect-video relative flex items-center justify-center group">
-                  <img 
-                    src={HERO_IMAGE_PATH} 
-                    alt="Documentary Preview" 
-                    className="w-full h-full object-cover opacity-40"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/40 to-transparent flex flex-col justify-between p-6 sm:p-8">
-                    <span className="self-start px-3 py-1 bg-dp-crimson text-white text-[10px] font-mono font-bold rounded-full uppercase tracking-wider">
-                      Official Screening
-                    </span>
-                    <div className="space-y-2">
-                      <h3 className="text-xl sm:text-2xl font-heading font-bold text-white">
-                        The Joy of being a Woman Vs The Reality
-                      </h3>
-                      <p className="text-xs text-slate-300 max-w-lg">
-                        Watch the full investigative documentary featuring testimony from legal experts, survivor networks, and advocacy leaders across Lagos and Abuja.
-                      </p>
-                    </div>
-                  </div>
-                  <button className="absolute w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-dp-blue text-white flex items-center justify-center shadow-2xl transition transform group-hover:scale-110">
-                    <Play className="w-8 h-8 ml-1" />
-                  </button>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div className="bg-white border border-dp-border rounded-2xl p-6 space-y-3 shadow-sm">
-                    <div className="flex items-center space-x-2 text-dp-blue font-bold text-sm font-heading">
-                      <BookOpen className="w-4 h-4" />
-                      <span>Exhibition Gallery</span>
-                    </div>
-                    <h4 className="font-heading font-bold text-base text-dp-navy">Photo & Case Archive</h4>
-                    <p className="text-xs text-dp-mutedText leading-relaxed">
-                      A curated visual archive detailing institutional response timelines, police desk logs, and public record audits.
-                    </p>
-                  </div>
-
-                  <div className="bg-white border border-dp-border rounded-2xl p-6 space-y-3 shadow-sm">
-                    <div className="flex items-center space-x-2 text-dp-blue font-bold text-sm font-heading">
-                      <Shield className="w-4 h-4" />
-                      <span>Impact & Advocacy</span>
-                    </div>
-                    <h4 className="font-heading font-bold text-base text-dp-navy">Policy Recommendations</h4>
-                    <p className="text-xs text-dp-mutedText leading-relaxed">
-                      Key actionable steps to strengthen police gender desks, fund VAPP implementation units, and guarantee safe shelter networks.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {/* ==================== FEMICIDE DATA STORY / REPORT ==================== */}
-            {currentRoute === 'data-story' && (
-              <div className="max-w-4xl mx-auto space-y-8 py-4">
-                <div className="text-center space-y-3 border-b border-dp-border pb-6">
-                  <span className="text-xs font-mono text-dp-blue uppercase tracking-widest font-bold">
-                    Dataphyte Special Investigation Report
-                  </span>
-                  <h2 className="text-3xl sm:text-4xl font-heading font-extrabold text-dp-navy">
-                    Femicide in Nigeria: Beyond the Numbers & Institutional Gaps
-                  </h2>
-                  <p className="text-xs sm:text-sm text-dp-mutedText max-w-xl mx-auto">
-                    A comprehensive look into gender-based violence, statutory implementation hurdles, and police response metrics across Nigerian states.
-                  </p>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  <div className="bg-slate-50 border border-dp-border rounded-2xl p-5 text-center space-y-1">
-                    <span className="text-3xl font-extrabold text-dp-crimson font-mono">72%+</span>
-                    <p className="text-xs text-dp-darkText font-semibold">Perpetrators Known to Victim</p>
-                    <span className="text-[10px] text-dp-mutedText block pt-1">Intimate partners, family members, or close acquaintances</span>
-                  </div>
-                  <div className="bg-slate-50 border border-dp-border rounded-2xl p-5 text-center space-y-1">
-                    <span className="text-3xl font-extrabold text-dp-blue font-mono">35 / 36</span>
-                    <p className="text-xs text-dp-darkText font-semibold">States Adopted VAPP Act</p>
-                    <span className="text-[10px] text-dp-mutedText block pt-1">Yet enforcement mechanisms remain critically underfunded</span>
-                  </div>
-                  <div className="bg-slate-50 border border-dp-border rounded-2xl p-5 text-center space-y-1">
-                    <span className="text-3xl font-extrabold text-dp-navy font-mono">&lt; 8%</span>
-                    <p className="text-xs text-dp-darkText font-semibold">Formal Police Prosecutions</p>
-                    <span className="text-[10px] text-dp-mutedText block pt-1">Most domestic threat cases are turned away or settled informally</span>
-                  </div>
-                </div>
-
-                <div className="bg-white border border-dp-border rounded-3xl p-6 sm:p-8 space-y-6 shadow-sm">
-                  <h3 className="text-xl font-heading font-bold text-dp-navy flex items-center space-x-2">
-                    <Shield className="w-5 h-5 text-dp-blue" />
-                    <span>The VAPP Act: Statutory Promise vs. Operational Reality</span>
-                  </h3>
-                  <p className="text-xs sm:text-sm text-dp-mutedText leading-relaxed">
-                    The Violence Against Persons (Prohibition) Act of 2015 provides a comprehensive legal framework prohibiting domestic violence, emotional abuse, stalking, and harassment. However, investigative audits conducted by Dataphyte reveal deep systemic barriers:
-                  </p>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs text-dp-mutedText">
-                    <div className="bg-slate-50 p-4 rounded-2xl border border-dp-border space-y-1">
-                      <strong className="text-dp-crimson block font-heading font-bold text-sm mb-1">Lack of Specialized Desks</strong>
-                      <p>Local police stations across many urban and rural divisions lack dedicated, trauma-informed gender officers to receive and log distress claims.</p>
-                    </div>
-                    <div className="bg-slate-50 p-4 rounded-2xl border border-dp-border space-y-1">
-                      <strong className="text-dp-blue block font-heading font-bold text-sm mb-1">Out-of-Court Social Pressure</strong>
-                      <p>Family elders, religious leaders, and community boards frequently coerce victims into dropping formal complaints to protect family honor.</p>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="text-center space-y-4 pt-4 border-t border-dp-border">
-                  <button
-                    onClick={() => setSupportModalOpen(true)}
-                    className="px-6 py-3.5 rounded-xl bg-dp-navy hover:bg-dp-blue text-white font-heading font-bold text-xs sm:text-sm shadow-md transition"
-                  >
-                    Access Verified Emergency Support Directories
-                  </button>
-                </div>
-              </div>
-            )}
-
             {/* ==================== PODCAST EPISODES PLAYER ==================== */}
             {currentRoute === 'podcast' && (
               <div className="space-y-8 py-4">
@@ -1037,7 +889,7 @@
                     Select a Case Story
                   </h2>
                   <p className="text-xs sm:text-sm text-dp-mutedText max-w-md mx-auto">
-                    Select a story to examine how institutional doors close on women across different social settings.
+                    This WhatsApp story simulation shows the lives of four Nigerian women before their perpetrators killed them. Select a story to examine how cultural barriers and systemic bias keep women and girls in violent situations that lead to their death. Choose a character and engage in the interactive conversations.
                   </p>
                 </div>
 
