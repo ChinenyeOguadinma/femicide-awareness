@@ -135,8 +135,13 @@ function tab(i){d3.selectAll('#tabs button').attr('aria-selected',(d,j)=>j==i);c
 d3.select('#tabs').selectAll('button').data(CS).join('button').attr('role','tab').text(d=>d[0]).on('click',function(e,d){tab(CS.indexOf(d))});tab(0);
 </script><script>
 (function(){
-const WA=''; /* PASTE THE WHATSAPP SIMULATION LINK BETWEEN THE QUOTES */
-const wa=d3.select('#WA');if(WA)wa.attr('whatsapp.html',WA);else{wa.attr('whatsapp.html','#WA').attr('target',null);d3.select('#WA').text('learn and share with someone.')}
+const WA = '../whatsapp.html'; /* link to the WhatsApp simulation */
+const wa = d3.select('#WA');
+if (WA) {
+  wa.attr('href', WA).attr('target', '_top');
+} else {
+  wa.attr('href', '#').attr('target', null).text('learn and share with someone.');
+}
 const tally=(a,f)=>d3.rollups(a.flatMap(f),v=>v.length,v=>v).sort((x,y)=>y[1]-x[1]);
 function bars(box,title,rows){box.append('h3').text(title);const m=d3.max(rows,r=>r[1])||1;rows.forEach(([k,v])=>{const r=box.append('div').attr('class','hb');r.append('span').text(k);r.append('span').append('i').style('width',v/m*100+'%');r.append('b').text(v)})}
 const W=['Bladed or sharp weapon','Hands or fists','Blunt object','Firearm','Poison or drugs','Fire, acid or hot liquid','Rope, chains or other object','Not recorded'];
