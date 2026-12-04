@@ -99,7 +99,7 @@ const S=[
 {h:'Someone she knew',p:`${part} records point to an intimate partner or ex, and ${fam} to a family member.`,g:o=>o.w,hl:o=>/^(Intimate|Family)/.test(o.w)},
 {h:'What was used',p:`A blade or sharp weapon appears in ${blade} records. In ${nw}, the weapon is not recorded.`,g:o=>o.k[0]},
 {h:'And then?',p:'The latest justice status written in each record.',g:o=>o.j},
-{h:conv+' records.',p:'Only these show a conviction or court martial. The rest may be unresolved, or simply never updated. We should be able to tell. Women and girls deserve justice',g:o=>o.j,hl:o=>o.j.startsWith('Conviction')},
+{h:conv+' records.',p:'Only these show a conviction or court martial. The rest may be unresolved, or simply never updated. We should be able to tell. Women and girls deserve justice.',g:o=>o.j,hl:o=>o.j.startsWith('Conviction')},
 {h:'Look closer',p:'Tap any dot to read what was recorded.',g:o=>o.y}];
 const st=d3.select('#steps').selectAll('div').data(S).join('div').attr('class','step').append('div');st.append('h2').text(d=>d.h);st.append('p').text(d=>d.p);
 const svg=d3.select('svg'),dots=svg.selectAll('circle').data(D).join('circle').attr('fill','#c8102e'),lab=svg.append('g');
