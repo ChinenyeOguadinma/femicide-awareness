@@ -78,7 +78,7 @@ const dom=n(o=>o.r[0].startsWith('Domestic')),none=n(o=>o.r[0]=='No reason recor
 const days=Math.round((d3.max(D,o=>+new Date(o.d))-d3.min(D,o=>+new Date(o.d)))/864e5);
 const S=[
 {h:'One record.',p:'Behind every dot is a Nigeria woman or girl who was killed between 2024 to September, 2026. Click the dots as you scroll to learn more about the victims of femicide in Nigeria.',one:1},
-{h:N+' records.',p:`On average, one every ${(days/N).toFixed(1)} days. These are only the cases that reached this database.`},
+{h:N+' records.',p:`On average, four women are killed every ${(days/N).toFixed(1)} days. These are only the cases that reached this database.`},
 {h:'Year by year',p:'These are the number of women that died in each year. These are only the cases we know. More records may reflect better documentation as well as more violence.',g:o=>o.y},
 {h:'Across the country',p:'The zones, placed roughly where they sit on the map. Fewer records does not necessarily mean a safer place.',g:o=>o.z,map:1},
 {h:'How they died',p:`Reports showed what led to their deaths. For ${none} some records, no data was available for this.`,g:o=>o.r[0]},
