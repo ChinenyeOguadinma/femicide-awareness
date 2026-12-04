@@ -77,21 +77,21 @@ const D=[{"d": "October 8, 2024", "y": 2024, "z": "North West", "s": "Jigawa", "
 const dom=n(o=>o.r[0].startsWith('Domestic')),none=n(o=>o.r[0]=='No reason recorded'),no=n(o=>o.r.some(r=>r.startsWith('She said'))),part=n(o=>o.w.startsWith('Intimate')),fam=n(o=>o.w=='Family member'),conv=n(o=>o.j.startsWith('Conviction')),blade=n(o=>o.k.includes('Bladed or sharp weapon')),nw=n(o=>o.k.includes('Not recorded'));
 const days=Math.round((d3.max(D,o=>+new Date(o.d))-d3.min(D,o=>+new Date(o.d)))/864e5);
 const S=[
-{h:'One record.',p:'Behind it is a woman or girl, a life, and people who knew her.',one:1},
+{h:'One record.',p:'Behind every dot is a Nigeria woman or girl who was killed between 2024 to September, 2026. Click the dots as you scroll to learn more about the victims of femicide in Nigeria',one:1},
 {h:N+' records.',p:`On average, one every ${(days/N).toFixed(1)} days. These are only the cases that reached this database.`},
-{h:'Year by year',p:'2026 runs only to 19 September. More records may reflect better documentation as well as more violence.',g:o=>o.y},
+{h:'Year by year',p:'These are the number of women that died in each year. These are only the cases we know. More records may reflect better documentation as well as more violence.',g:o=>o.y},
 {h:'Across the country',p:'The zones, placed roughly where they sit on the map. Fewer records does not necessarily mean a safer place.',g:o=>o.z,map:1},
-{h:'The reason given',p:`What a perpetrator or report pointed to. For ${none} records, nothing is written at all.`,g:o=>o.r[0]},
+{h:'How they died',p:`Reports showed what led to their deaths. For ${none} some records, no data was available for this.`,g:o=>o.r[0]},
 {h:'Violence at home',p:`${dom} records name domestic violence or abuse at home.`,g:o=>o.r[0],hl:o=>o.r[0].startsWith('Domestic')},
 {h:'She said no',p:`In ${no} records, the reason involves a refusal, a rejection or an attempt to leave.`,g:o=>o.r[0],hl:o=>o.r.some(r=>r.startsWith('She said'))},
-{h:'Who did it?',p:'Next, the dots regroup by the person recorded as responsible.',g:o=>o.pt},
+{h:'Who did it?',p:'Next, the dots regroup by the person recorded as responsible for the deaths.',g:o=>o.pt},
 {h:'The husband.',p:'Husbands (or spouses) are the largest single partner group. Marriage did not guarantee safety.',g:o=>o.pt,hl:o=>o.pt=='Husband'},
 {h:'The boyfriend.',p:'Then boyfriends. Dating relationships carry danger too.',g:o=>o.pt,hl:o=>o.pt=='Boyfriend'},
 {h:'Partners, past and present',p:'Add fiancés, exes and other intimate partners, and the pattern is hard to ignore.',g:o=>o.pt,hl:o=>['Husband','Boyfriend','Ex-partner','Other intimate partner'].includes(o.pt)},
 {h:'Someone she knew',p:`${part} records point to an intimate partner or ex, and ${fam} to a family member.`,g:o=>o.w,hl:o=>/^(Intimate|Family)/.test(o.w)},
 {h:'What was used',p:`A blade or sharp weapon appears in ${blade} records. In ${nw}, the weapon is not recorded.`,g:o=>o.k[0]},
 {h:'And then?',p:'The latest justice status written in each record.',g:o=>o.j},
-{h:conv+' records.',p:'Only these show a conviction or court martial. The rest may be unresolved, or simply never updated. We should be able to tell.',g:o=>o.j,hl:o=>o.j.startsWith('Conviction')},
+{h:conv+' records.',p:'Only these show a conviction or court martial. The rest may be unresolved, or simply never updated. We should be able to tell. Women and girls deserve justice',g:o=>o.j,hl:o=>o.j.startsWith('Conviction')},
 {h:'Look closer',p:'Tap any dot to read what was recorded.',g:o=>o.y}];
 const st=d3.select('#steps').selectAll('div').data(S).join('div').attr('class','step').append('div');st.append('h2').text(d=>d.h);st.append('p').text(d=>d.p);
 const svg=d3.select('svg'),dots=svg.selectAll('circle').data(D).join('circle').attr('fill','#c8102e'),lab=svg.append('g');
