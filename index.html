@@ -67,7 +67,7 @@
 
     const LOGO_IMAGE_PATH = "dataphyte.png";
     const HERO_IMAGE_PATH = "https://images.pexels.com/photos/34107697/pexels-photo-34107697.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2";
-    const DATA_STORY_PATH = "no_reason_enough_v4 3/noreasonenough.html";
+    const DATA_STORY_PATH = "./no_reason_enough_v4%203/noreasonenough.html";
 
     // --- Inline Icons ---
     const Shield = ({ className = "w-4 h-4" }) => (
@@ -613,7 +613,9 @@
           </header>
 
           {/* MAIN CONTAINER */}
-          <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-8 py-6">
+          <main className={`flex-1 w-full mx-auto ${
+            currentRoute === 'data-story' ? 'max-w-none px-0 py-0 flex flex-col' : 'max-w-7xl px-4 sm:px-8 py-6'
+          }`}>
 
             {/* ==================== HOME PAGE ==================== */}
             {currentRoute === 'home' && (
@@ -1046,37 +1048,13 @@
 
             {/* ==================== DATA STORY ==================== */}
             {currentRoute === 'data-story' && (
-              <div className="space-y-6">
-                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-dp-border pb-5">
-                  <div>
-                    <h2 className="text-2xl sm:text-3xl font-heading font-extrabold text-dp-navy">
-                      Data Story
-                    </h2>
-                    <p className="text-sm text-dp-mutedText mt-1">
-                      Source file: <code className="text-xs bg-slate-100 px-2 py-0.5 rounded text-dp-navy font-semibold">{DATA_STORY_PATH}</code>
-                    </p>
-                  </div>
-                  <a
-                    href={DATA_STORY_PATH}
-                    className="px-4 py-2.5 rounded-xl bg-dp-navy hover:bg-dp-blue text-white text-xs font-bold transition inline-flex items-center space-x-2 self-start sm:self-auto"
-                  >
-                    <span>Open {DATA_STORY_PATH}</span>
-                    <ChevronRight className="w-4 h-4" />
-                  </a>
-                </div>
-
-                <div className="border border-dp-border rounded-2xl overflow-hidden bg-slate-50 shadow-sm">
-                  <div className="px-4 py-2.5 bg-white border-b border-dp-border flex items-center justify-between text-xs text-dp-mutedText">
-                    <span>Embedded Report View</span>
-                    <span className="font-mono">{DATA_STORY_PATH}</span>
-                  </div>
-                  <iframe
-                    src={DATA_STORY_PATH}
-                    title="Data Story - No Reason Enough"
-                    className="w-full h-[680px] bg-white"
-                  />
-                </div>
-              </div>
+              <section className="flex-1 w-full flex flex-col min-h-[calc(100vh-61px)] bg-white">
+                <iframe
+                  src={DATA_STORY_PATH}
+                  title="Data Story"
+                  className="w-full flex-1 min-h-[calc(100vh-61px)] border-0 bg-white"
+                />
+              </section>
             )}
 
           </main>
