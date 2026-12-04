@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dataphyte | Femicide Reporting, Immersive WhatsApp Simulation & Documentary</title>
-  
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
@@ -65,8 +65,9 @@
   <script type="text/babel">
     const { useState, useEffect, useRef } = React;
 
-    const LOGO_IMAGE_PATH = "dataphyte.png"; 
+    const LOGO_IMAGE_PATH = "dataphyte.png";
     const HERO_IMAGE_PATH = "https://images.pexels.com/photos/34107697/pexels-photo-34107697.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2";
+    const DATA_STORY_PATH = "./noreasonenough.html";
 
     // --- Inline Icons ---
     const Shield = ({ className = "w-4 h-4" }) => (
@@ -124,36 +125,6 @@
       </svg>
     );
 
-    const BookOpen = ({ className = "w-4 h-4" }) => (
-      <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-      </svg>
-    );
-
-    const Mic = ({ className = "w-4 h-4" }) => (
-      <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
-      </svg>
-    );
-
-    const Video = ({ className = "w-4 h-4" }) => (
-      <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
-      </svg>
-    );
-
-    const Play = ({ className = "w-4 h-4" }) => (
-      <svg className={className} fill="currentColor" viewBox="0 0 24 24">
-        <path d="M8 5v14l11-7z" />
-      </svg>
-    );
-
-    const Pause = ({ className = "w-4 h-4" }) => (
-      <svg className={className} fill="currentColor" viewBox="0 0 24 24">
-        <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
-      </svg>
-    );
-
     const Volume2 = ({ className = "w-4 h-4" }) => (
       <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
         <path strokeLinecap="round" strokeLinejoin="round" d="M15.536 8.464a5 5 0 010 7.072M18.364 5.636a9 9 0 010 12.728M11 5L6 9H2v6h4l5 4V5z" />
@@ -164,12 +135,6 @@
       <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
         <path strokeLinecap="round" strokeLinejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
         <path strokeLinecap="round" strokeLinejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
-      </svg>
-    );
-
-    const RotateCcw = ({ className = "w-4 h-4" }) => (
-      <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
       </svg>
     );
 
@@ -198,43 +163,6 @@
       </svg>
     );
 
-    const Scale = ({ className = "w-4 h-4" }) => (
-      <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M3 6l9-4 9 4M3 6v14a2 2 0 002 2h14a2 2 0 002-2V6M3 6l9 6 9-6" />
-      </svg>
-    );
-
-    // --- PODCAST EPISODES DATA ---
-    const PODCAST_EPISODES = [
-      {
-        id: 'ep1',
-        number: 'Episode 01',
-        title: 'Beyond the Statistics: When Police Desks Turn Away Victims',
-        duration: '24 min',
-        date: 'October 14, 2026',
-        description: 'An in-depth investigative audio feature examining why over 70% of domestic threat reports are dismissed at local police stations across Lagos and Abuja.',
-        audioUrl: 'https://actions.google.com/sounds/v1/ambiences/rain_heavy.ogg'
-      },
-      {
-        id: 'ep2',
-        number: 'Episode 02',
-        title: 'Digital Stalking & The VAPP Act Implementation Gap',
-        duration: '31 min',
-        date: 'October 21, 2026',
-        description: 'Legal experts and investigators discuss the enforcement hurdles of the Violence Against Persons Prohibition (VAPP) Act in Nigerian states.',
-        audioUrl: 'https://actions.google.com/sounds/v1/ambiences/office_ambience.ogg'
-      },
-      {
-        id: 'ep3',
-        number: 'Episode 03',
-        title: 'Breaking the Silence: Community Networks & Safe Havens',
-        duration: '19 min',
-        date: 'October 28, 2026',
-        description: 'Survivors and civil society leaders share actionable strategies on building early intervention circles before physical threats escalate.',
-        audioUrl: 'https://actions.google.com/sounds/v1/weather/rain_heavy_wind.ogg'
-      }
-    ];
-
     // --- CHARACTERS ---
     const CHARACTERS = [
       {
@@ -243,7 +171,7 @@
         age: 20,
         occupation: 'University Student',
         location: 'Unilag Hostel, Lagos',
-        blurb: 'An ambitious economics student whose partner gradually isolates and calls it love.',
+        blurb: 'Chioma is an ambitious economics student whose partner gradually isolates her and calls it love. This eventually leads to her death. See how their conversations went before her death.',
         avatarBg: 'bg-dp-blue text-white',
         initialPressure: { school: 15, friends: 10 }
       },
@@ -253,7 +181,7 @@
         age: 31,
         occupation: 'Corporate Financial Analyst',
         location: 'Maitama, Abuja',
-        blurb: 'A corporate executive married to a highly controlling spouse who threatens her career.',
+        blurb: 'A corporate executive married to a highly controlling spouse who threatens her career. See how she faced violence in her home and how the people around her supported or failed her.',
         avatarBg: 'bg-dp-blue text-white',
         initialPressure: { work: 20, family: 10 }
       },
@@ -512,16 +440,12 @@
       const [supportModalOpen, setSupportModalOpen] = useState(false);
       const [soundActive, setSoundActive] = useState(true);
       const [selectedCharacter, setSelectedCharacter] = useState(CHARACTERS[0]);
-      
+
       const [currentBeatIdx, setCurrentBeatIdx] = useState(0);
       const [currentNodeIdx, setCurrentNodeIdx] = useState(0);
       const [pressure, setPressure] = useState({ family: 10, work: 0, church: 0, police: 5, school: 10, friends: 10, online: 0 });
       const [doorsLog, setDoorsLog] = useState([]);
       const [completedCharacters, setCompletedCharacters] = useState([]);
-
-      const [activeEpisode, setActiveEpisode] = useState(PODCAST_EPISODES[0]);
-      const [isPlayingPodcast, setIsPlayingPodcast] = useState(false);
-      const audioRef = useRef(null);
 
       const [reduceBlameComments, setReduceBlameComments] = useState(false);
       const chatContainerRef = useRef(null);
@@ -616,19 +540,22 @@
         }
       }, [currentNodeIdx, currentBeatIdx]);
 
+      const currentNode = currentScene.nodes[currentNodeIdx];
+      const hasChoiceAtCurrentNode = currentNode?.type === 'choice';
+
       return (
         <div className="min-h-screen flex flex-col font-sans antialiased bg-white">
-          
+
           {/* HEADER BAR */}
           <header className="sticky top-0 z-40 bg-white border-b border-dp-border px-4 sm:px-8 py-3.5 flex items-center justify-between">
             <div className="flex items-center space-x-3">
-              <button 
+              <button
                 onClick={() => setCurrentRoute('home')}
                 className="flex items-center space-x-2 text-dp-navy font-heading font-extrabold text-xl tracking-tight focus:outline-none"
               >
-                <img 
-                  src={LOGO_IMAGE_PATH} 
-                  alt="Dataphyte Logo" 
+                <img
+                  src={LOGO_IMAGE_PATH}
+                  alt="Dataphyte Logo"
                   className="h-8 w-auto object-contain"
                   onError={(e) => {
                     e.target.style.display = 'none';
@@ -657,7 +584,9 @@
               <button
                 onClick={() => setCurrentRoute('choose')}
                 className={`px-3 py-2 rounded-lg transition ${
-                  currentRoute === 'choose' || currentRoute === 'play' ? 'bg-dp-lightBlue text-dp-blue font-bold' : 'text-dp-mutedText hover:text-dp-navy'
+                  currentRoute === 'choose' || currentRoute === 'play' || currentRoute === 'finale'
+                    ? 'bg-dp-lightBlue text-dp-blue font-bold'
+                    : 'text-dp-mutedText hover:text-dp-navy'
                 }`}
               >
                 Interactive
@@ -673,25 +602,6 @@
                 <span>Data Story</span>
               </button>
 
-              {/* NEW NAVIGATION BUTTON FOR DOCUMENTARY / EXHIBITION */}
-              <button
-                onClick={() => setCurrentRoute('documentary')}
-                className={`px-3 py-2 rounded-lg transition flex items-center space-x-1.5 ${
-                  currentRoute === 'documentary' ? 'bg-dp-lightBlue text-dp-blue font-bold' : 'text-dp-mutedText hover:text-dp-navy'
-                }`}
-              >
-                <Video className="w-4 h-4" />
-                <span>Documentary / Exhibition</span>
-              </button>
-
-              <button
-                onClick={() => setDisclaimerOpen(true)}
-                className="px-3 py-2 rounded-lg border border-dp-border text-dp-navy hover:bg-slate-50 font-medium transition flex items-center space-x-1.5"
-              >
-                <AlertTriangle className="w-4 h-4 text-dp-crimson" />
-                <span className="hidden sm:inline">Disclaimer</span>
-              </button>
-
               <button
                 onClick={() => setSupportModalOpen(true)}
                 className="px-3.5 py-2 rounded-lg bg-dp-navy hover:bg-dp-blue text-white font-bold transition flex items-center space-x-1.5 shadow-sm"
@@ -704,388 +614,115 @@
 
           {/* MAIN CONTAINER */}
           <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-8 py-6">
-            
+
             {/* ==================== HOME PAGE ==================== */}
             {currentRoute === 'home' && (
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center min-h-[75vh]">
-                
                 <div className="lg:col-span-6 space-y-6">
                   <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-dp-lightBlue text-dp-blue text-xs font-bold border border-dp-border">
                     <Shield className="w-3.5 h-3.5" />
                     <span>Dataphyte Femicide Investigation</span>
                   </div>
 
-                  <h1 className="text-4xl sm:text-5xl lg:text-6xl font-heading font-black text-dp-navy tracking-tight leading-none">
-                    Jabali: <span className="text-dp-blue">Documenting Femicide in Nigeria</span>
+                  <h1 className="text-4xl sm:text-5xl font-heading font-extrabold text-dp-navy leading-tight">
+                    Before the Headlines: How Control Escalates in Silence
                   </h1>
 
-                  <p className="text-sm sm:text-base text-dp-mutedText leading-relaxed">
-                    Gender-based violence claims lives every year across Nigeria. Behind every statistic is a real woman facing unrecorded police reports, social dismissal, and systemic non-response.
+                  <p className="text-dp-mutedText text-base sm:text-lg leading-relaxed">
+                    An interactive investigative simulation and data report examining patterns of coercive control, institutional blind spots, and gender-based violence in Nigeria.
                   </p>
 
                   <div className="flex flex-wrap gap-3 pt-2">
                     <button
                       onClick={() => setCurrentRoute('choose')}
-                      className="px-6 py-4 rounded-xl bg-dp-navy hover:bg-dp-blue text-white font-heading font-bold text-sm transition shadow-md flex items-center space-x-2"
+                      className="px-5 py-3 rounded-xl bg-dp-navy hover:bg-dp-blue text-white font-bold text-sm transition flex items-center space-x-2 shadow-sm"
                     >
-                      <span>Start Interactive </span>
+                      <span>Enter Simulation</span>
                       <ChevronRight className="w-4 h-4" />
                     </button>
 
                     <button
                       onClick={() => setCurrentRoute('data-story')}
-                      className="px-6 py-4 rounded-xl bg-white border border-dp-border hover:border-dp-navy text-dp-navy font-heading font-semibold text-sm transition flex items-center space-x-2"
+                      className="px-5 py-3 rounded-xl bg-dp-lightBlue hover:bg-blue-100 text-dp-navy font-bold text-sm transition border border-dp-border"
                     >
-                      <FileText className="w-4 h-4 text-dp-blue" />
-                      <span>Read Data Story</span>
+                      Read Data Story
                     </button>
-                  </div>
-
-                  <div className="pt-6 border-t border-dp-border grid grid-cols-3 gap-4 text-xs">
-                    <div>
-                      <strong className="text-dp-navy font-heading font-bold text-lg block">72%+</strong>
-                      <span className="text-dp-mutedText">Perpetrators Known</span>
-                    </div>
-                    <div>
-                      <strong className="text-dp-navy font-heading font-bold text-lg block">35 / 36</strong>
-                      <span className="text-dp-mutedText">VAPP Act States</span>
-                    </div>
-                    <div>
-                      <strong className="text-dp-navy font-heading font-bold text-lg block">&lt; 8%</strong>
-                      <span className="text-dp-mutedText">Formal Prosecutions</span>
-                    </div>
                   </div>
                 </div>
 
                 <div className="lg:col-span-6">
-                  <div className="bg-white border border-dp-border rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
-                    <div className="relative rounded-2xl overflow-hidden border border-dp-border aspect-4/3 bg-slate-100">
-                      <img 
-                        src={HERO_IMAGE_PATH} 
-                        alt="Hero Portrait" 
-                        className="w-full h-full object-cover"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-dp-navy/70 via-transparent to-transparent flex items-end p-5">
-                        <p className="text-xs font-serif text-white italic">
-                          "Documenting systemic breakdowns and giving voice to the unrecorded."
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="grid grid-cols-3 gap-3">
-                      <button
-                        onClick={() => setCurrentRoute('choose')}
-                        className="p-3.5 rounded-2xl bg-dp-lightBlue hover:bg-dp-navy hover:text-white transition text-left group border border-dp-border"
-                      >
-                        <BookOpen className="w-5 h-5 text-dp-blue group-hover:text-white mb-1.5" />
-                        <h4 className="font-heading font-bold text-xs text-dp-navy group-hover:text-white">WhatsApp Stories</h4>
-                        <p className="text-[10px] text-dp-mutedText group-hover:text-slate-200 mt-0.5">Immersive chats</p>
-                      </button>
-
-                      <button
-                        onClick={() => setCurrentRoute('data-story')}
-                        className="p-3.5 rounded-2xl bg-dp-lightBlue hover:bg-dp-navy hover:text-white transition text-left group border border-dp-border"
-                      >
-                        <FileText className="w-5 h-5 text-dp-blue group-hover:text-white mb-1.5" />
-                        <h4 className="font-heading font-bold text-xs text-dp-navy group-hover:text-white">Data Story</h4>
-                        <p className="text-[10px] text-dp-mutedText group-hover:text-slate-200 mt-0.5">VAPP audit report</p>
-                      </button>
-
-                      <button
-                        onClick={() => setCurrentRoute('documentary')}
-                        className="p-3.5 rounded-2xl bg-dp-lightBlue hover:bg-dp-navy hover:text-white transition text-left group border border-dp-border"
-                      >
-                        <Video className="w-5 h-5 text-dp-blue group-hover:text-white mb-1.5" />
-                        <h4 className="font-heading font-bold text-xs text-dp-navy group-hover:text-white">Documentary</h4>
-                        <p className="text-[10px] text-dp-mutedText group-hover:text-slate-200 mt-0.5">Exhibition film</p>
-                      </button>
-                    </div>
-                  </div>
-                </div>
-
-              </div>
-            )}
-
-            {/* ==================== DOCUMENTARY / EXHIBITION ==================== */}
-            {currentRoute === 'documentary' && (
-              <div className="max-w-4xl mx-auto space-y-8 py-4">
-                <div className="text-center space-y-3 border-b border-dp-border pb-6">
-                  <span className="text-xs font-mono text-dp-blue uppercase tracking-widest font-bold">
-                    Documentary & Exhibition
-                  </span>
-                  <h2 className="text-3xl sm:text-4xl font-heading font-extrabold text-dp-navy">
-                   The Joy of Being a Woman vs. The Reality
-                  </h2>
-                  <p className="text-xs sm:text-sm text-dp-mutedText max-w-xl mx-auto">
-                    An investigative documentary short film and interactive photo exhibition exploring systemic failures and civil society response in Nigeria.
-                  </p>
-                </div>
-
-                <div className="bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden shadow-xl aspect-video relative flex items-center justify-center group">
-                  <img 
-                    src={HERO_IMAGE_PATH} 
-                    alt="Documentary Preview" 
-                    className="w-full h-full object-cover opacity-40"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/40 to-transparent flex flex-col justify-between p-6 sm:p-8">
-                    <span className="self-start px-3 py-1 bg-dp-crimson text-white text-[10px] font-mono font-bold rounded-full uppercase tracking-wider">
-                      Official Screening
-                    </span>
-                    <div className="space-y-2">
-                      <h3 className="text-xl sm:text-2xl font-heading font-bold text-white">
-                        The Joy of being a Woman Vs The Reality
-                      </h3>
-                      <p className="text-xs text-slate-300 max-w-lg">
-                        Watch the full investigative documentary featuring testimony from legal experts, survivor networks, and advocacy leaders across Lagos and Abuja.
-                      </p>
-                    </div>
-                  </div>
-                  <button className="absolute w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-dp-blue text-white flex items-center justify-center shadow-2xl transition transform group-hover:scale-110">
-                    <Play className="w-8 h-8 ml-1" />
-                  </button>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div className="bg-white border border-dp-border rounded-2xl p-6 space-y-3 shadow-sm">
-                    <div className="flex items-center space-x-2 text-dp-blue font-bold text-sm font-heading">
-                      <BookOpen className="w-4 h-4" />
-                      <span>Exhibition Gallery</span>
-                    </div>
-                    <h4 className="font-heading font-bold text-base text-dp-navy">Photo & Case Archive</h4>
-                    <p className="text-xs text-dp-mutedText leading-relaxed">
-                      A curated visual archive detailing institutional response timelines, police desk logs, and public record audits.
-                    </p>
-                  </div>
-
-                  <div className="bg-white border border-dp-border rounded-2xl p-6 space-y-3 shadow-sm">
-                    <div className="flex items-center space-x-2 text-dp-blue font-bold text-sm font-heading">
-                      <Shield className="w-4 h-4" />
-                      <span>Impact & Advocacy</span>
-                    </div>
-                    <h4 className="font-heading font-bold text-base text-dp-navy">Policy Recommendations</h4>
-                    <p className="text-xs text-dp-mutedText leading-relaxed">
-                      Key actionable steps to strengthen police gender desks, fund VAPP implementation units, and guarantee safe shelter networks.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {/* ==================== FEMICIDE DATA STORY / REPORT ==================== */}
-            {currentRoute === 'data-story' && (
-              <div className="max-w-4xl mx-auto space-y-8 py-4">
-                <div className="text-center space-y-3 border-b border-dp-border pb-6">
-                  <span className="text-xs font-mono text-dp-blue uppercase tracking-widest font-bold">
-                    Dataphyte Special Investigation Report
-                  </span>
-                  <h2 className="text-3xl sm:text-4xl font-heading font-extrabold text-dp-navy">
-                    Femicide in Nigeria: Beyond the Numbers & Institutional Gaps
-                  </h2>
-                  <p className="text-xs sm:text-sm text-dp-mutedText max-w-xl mx-auto">
-                    A comprehensive look into gender-based violence, statutory implementation hurdles, and police response metrics across Nigerian states.
-                  </p>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  <div className="bg-slate-50 border border-dp-border rounded-2xl p-5 text-center space-y-1">
-                    <span className="text-3xl font-extrabold text-dp-crimson font-mono">72%+</span>
-                    <p className="text-xs text-dp-darkText font-semibold">Perpetrators Known to Victim</p>
-                    <span className="text-[10px] text-dp-mutedText block pt-1">Intimate partners, family members, or close acquaintances</span>
-                  </div>
-                  <div className="bg-slate-50 border border-dp-border rounded-2xl p-5 text-center space-y-1">
-                    <span className="text-3xl font-extrabold text-dp-blue font-mono">35 / 36</span>
-                    <p className="text-xs text-dp-darkText font-semibold">States Adopted VAPP Act</p>
-                    <span className="text-[10px] text-dp-mutedText block pt-1">Yet enforcement mechanisms remain critically underfunded</span>
-                  </div>
-                  <div className="bg-slate-50 border border-dp-border rounded-2xl p-5 text-center space-y-1">
-                    <span className="text-3xl font-extrabold text-dp-navy font-mono">&lt; 8%</span>
-                    <p className="text-xs text-dp-darkText font-semibold">Formal Police Prosecutions</p>
-                    <span className="text-[10px] text-dp-mutedText block pt-1">Most domestic threat cases are turned away or settled informally</span>
-                  </div>
-                </div>
-
-                <div className="bg-white border border-dp-border rounded-3xl p-6 sm:p-8 space-y-6 shadow-sm">
-                  <h3 className="text-xl font-heading font-bold text-dp-navy flex items-center space-x-2">
-                    <Shield className="w-5 h-5 text-dp-blue" />
-                    <span>The VAPP Act: Statutory Promise vs. Operational Reality</span>
-                  </h3>
-                  <p className="text-xs sm:text-sm text-dp-mutedText leading-relaxed">
-                    The Violence Against Persons (Prohibition) Act of 2015 provides a comprehensive legal framework prohibiting domestic violence, emotional abuse, stalking, and harassment. However, investigative audits conducted by Dataphyte reveal deep systemic barriers:
-                  </p>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs text-dp-mutedText">
-                    <div className="bg-slate-50 p-4 rounded-2xl border border-dp-border space-y-1">
-                      <strong className="text-dp-crimson block font-heading font-bold text-sm mb-1">Lack of Specialized Desks</strong>
-                      <p>Local police stations across many urban and rural divisions lack dedicated, trauma-informed gender officers to receive and log distress claims.</p>
-                    </div>
-                    <div className="bg-slate-50 p-4 rounded-2xl border border-dp-border space-y-1">
-                      <strong className="text-dp-blue block font-heading font-bold text-sm mb-1">Out-of-Court Social Pressure</strong>
-                      <p>Family elders, religious leaders, and community boards frequently coerce victims into dropping formal complaints to protect family honor.</p>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="text-center space-y-4 pt-4 border-t border-dp-border">
-                  <button
-                    onClick={() => setSupportModalOpen(true)}
-                    className="px-6 py-3.5 rounded-xl bg-dp-navy hover:bg-dp-blue text-white font-heading font-bold text-xs sm:text-sm shadow-md transition"
-                  >
-                    Access Verified Emergency Support Directories
-                  </button>
-                </div>
-              </div>
-            )}
-
-            {/* ==================== PODCAST EPISODES PLAYER ==================== */}
-            {currentRoute === 'podcast' && (
-              <div className="space-y-8 py-4">
-                <div className="text-center space-y-2 border-b border-dp-border pb-6">
-                  <span className="text-xs font-mono text-dp-blue tracking-widest uppercase font-bold">
-                    Dataphyte Audio Series
-                  </span>
-                  <h2 className="text-3xl font-heading font-extrabold text-dp-navy">
-                    The X and Y Convos Podcast
-                  </h2>
-                  <p className="text-xs sm:text-sm text-dp-mutedText max-w-xl mx-auto">
-                    Listen to conversations on gender and equality.
-                  </p>
-                </div>
-
-                <div className="bg-white border border-dp-border rounded-3xl p-6 sm:p-8 shadow-sm flex flex-col md:flex-row items-center justify-between gap-6">
-                  <div className="space-y-2 text-center md:text-left">
-                    <span className="text-xs font-mono text-dp-blue bg-dp-lightBlue px-3 py-1 rounded-full uppercase tracking-wider font-bold">
-                      {activeEpisode.number} · {activeEpisode.duration}
-                    </span>
-                    <h3 className="text-xl sm:text-2xl font-heading font-bold text-dp-navy">
-                      {activeEpisode.title}
-                    </h3>
-                    <p className="text-xs text-dp-mutedText max-w-xl leading-relaxed">
-                      {activeEpisode.description}
-                    </p>
-                  </div>
-
-                  <div className="flex items-center space-x-4">
-                    <button
-                      onClick={() => {
-                        setIsPlayingPodcast(!isPlayingPodcast);
-                        if (!isPlayingPodcast) {
-                          if (audioRef.current) audioRef.current.play().catch(() => {});
-                        } else {
-                          if (audioRef.current) audioRef.current.pause();
-                        }
-                      }}
-                      className="w-16 h-16 rounded-full bg-dp-navy hover:bg-dp-blue text-white flex items-center justify-center shadow-lg transition transform hover:scale-105"
-                    >
-                      {isPlayingPodcast ? <Pause className="w-7 h-7" /> : <Play className="w-7 h-7 ml-1" />}
-                    </button>
-                    <audio 
-                      ref={audioRef} 
-                      src={activeEpisode.audioUrl} 
-                      onEnded={() => setIsPlayingPodcast(false)}
+                  <div className="rounded-2xl overflow-hidden border border-dp-border shadow-sm bg-slate-100">
+                    <img
+                      src={HERO_IMAGE_PATH}
+                      alt="Investigative reporting visual"
+                      className="w-full h-[360px] sm:h-[440px] object-cover"
                     />
                   </div>
                 </div>
-
-                <div className="space-y-4">
-                  <h4 className="text-sm font-heading font-bold text-dp-navy uppercase tracking-wider">Available Episodes</h4>
-                  <div className="grid grid-cols-1 gap-4">
-                    {PODCAST_EPISODES.map((ep) => {
-                      const isSelected = activeEpisode.id === ep.id;
-                      return (
-                        <div
-                          key={ep.id}
-                          onClick={() => {
-                            setActiveEpisode(ep);
-                            setIsPlayingPodcast(true);
-                          }}
-                          className={`p-5 rounded-2xl border cursor-pointer transition flex items-center justify-between bg-white ${
-                            isSelected ? 'border-dp-blue shadow-sm bg-dp-lightBlue/30' : 'border-dp-border hover:border-dp-navy'
-                          }`}
-                        >
-                          <div className="flex items-center space-x-4">
-                            <div className={`w-10 h-10 rounded-xl flex items-center justify-center font-bold text-xs ${
-                              isSelected ? 'bg-dp-blue text-white' : 'bg-dp-lightBlue text-dp-blue'
-                            }`}>
-                              <Mic className="w-5 h-5" />
-                            </div>
-                            <div>
-                              <span className="text-[10px] font-mono text-dp-mutedText block">{ep.number} · {ep.date}</span>
-                              <h5 className="font-heading font-bold text-sm text-dp-navy">{ep.title}</h5>
-                              <p className="text-xs text-dp-mutedText line-clamp-1 mt-0.5">{ep.description}</p>
-                            </div>
-                          </div>
-
-                          <div className="flex items-center space-x-2 text-xs font-bold text-dp-blue">
-                            <span className="hidden sm:inline">{ep.duration}</span>
-                            <div className="w-8 h-8 rounded-full bg-dp-lightBlue flex items-center justify-center">
-                              {isSelected && isPlayingPodcast ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5 ml-0.5" />}
-                            </div>
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-
               </div>
             )}
 
-            {/* ==================== CHARACTER SELECTION ==================== */}
+            {/* ==================== CHOOSE CHARACTER ==================== */}
             {currentRoute === 'choose' && (
-              <div className="space-y-6 py-4">
-                <div className="text-center space-y-2">
-                  <h2 className="text-2xl sm:text-3xl font-heading font-extrabold text-dp-navy">
-                    Select a Case Story
-                  </h2>
-                  <p className="text-xs sm:text-sm text-dp-mutedText max-w-md mx-auto">
-                    Select a story to examine how institutional doors close on women across different social settings.
-                  </p>
+              <div className="space-y-6">
+                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-dp-border pb-5">
+                  <div>
+                    <h2 className="text-2xl sm:text-3xl font-heading font-extrabold text-dp-navy">
+                      Choose a Scenario to Explore
+                    </h2>
+                    <p className="text-sm text-dp-mutedText mt-1">
+                      Each composite scenario illustrates how isolation, pressure, and institutional barriers compound over time.
+                    </p>
+                  </div>
+                  <div className="text-xs font-semibold text-dp-mutedText">
+                    Completed: {completedCharacters.length} / {CHARACTERS.length}
+                  </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                  {CHARACTERS.map(char => {
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  {CHARACTERS.map((char) => {
                     const isDone = completedCharacters.includes(char.id);
                     return (
                       <div
                         key={char.id}
-                        onClick={() => startCharacterStory(char)}
-                        className={`group rounded-2xl border p-6 cursor-pointer transition-all hover:border-dp-blue hover:shadow-md bg-white flex flex-col justify-between ${
-                          isDone ? 'border-emerald-500/50 bg-emerald-50/20' : 'border-dp-border'
-                        }`}
+                        className="border border-dp-border rounded-2xl p-6 bg-white flex flex-col justify-between shadow-sm hover:border-dp-blue transition"
                       >
-                        <div className="space-y-4">
+                        <div className="space-y-3">
                           <div className="flex items-center justify-between">
                             <div className="flex items-center space-x-3">
-                              <div className={`w-12 h-12 rounded-full ${char.avatarBg} flex items-center justify-center font-heading font-bold text-base shadow-sm`}>
+                              <div className={`w-11 h-11 rounded-full flex items-center justify-center font-heading font-bold text-base ${char.avatarBg}`}>
                                 {char.name[0]}
                               </div>
                               <div>
-                                <h3 className="text-lg font-heading font-bold text-dp-navy group-hover:text-dp-blue transition-colors">
+                                <h3 className="font-heading font-bold text-lg text-dp-navy">
                                   {char.name}, {char.age}
                                 </h3>
-                                <p className="text-xs text-dp-mutedText font-medium">{char.occupation}</p>
+                                <p className="text-xs text-dp-mutedText flex items-center space-x-1">
+                                  <MapPin className="w-3.5 h-3.5" />
+                                  <span>{char.occupation} · {char.location}</span>
+                                </p>
                               </div>
                             </div>
                             {isDone && (
-                              <span className="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2.5 py-1 rounded-full flex items-center space-x-1">
-                                <CheckCheck className="w-3 h-3" />
-                                <span>Completed</span>
+                              <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-dp-lightBlue text-dp-blue">
+                                Explored
                               </span>
                             )}
                           </div>
 
-                          <div className="flex items-center space-x-1 text-xs text-dp-blue font-semibold">
-                            <MapPin className="w-3.5 h-3.5" />
-                            <span>{char.location}</span>
-                          </div>
-
-                          <p className="text-xs text-dp-darkText leading-relaxed">
+                          <p className="text-sm text-slate-700 leading-relaxed pt-1">
                             {char.blurb}
                           </p>
                         </div>
 
-                        <div className="mt-6 pt-3 border-t border-dp-border flex items-center justify-between text-xs font-bold text-dp-navy group-hover:text-dp-blue">
-                          <span>Launch WhatsApp </span>
-                          <ChevronRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
+                        <div className="pt-5">
+                          <button
+                            onClick={() => startCharacterStory(char)}
+                            className="w-full py-2.5 px-4 rounded-xl bg-dp-navy hover:bg-dp-blue text-white font-bold text-xs transition flex items-center justify-center space-x-2"
+                          >
+                            <span>Begin {char.name}’s Timeline</span>
+                            <ChevronRight className="w-4 h-4" />
+                          </button>
                         </div>
                       </div>
                     );
@@ -1097,10 +734,10 @@
             {/* ==================== REALISTIC WHATSAPP PHONE PLAYER ==================== */}
             {currentRoute === 'play' && (
               <div className="flex flex-col items-center space-y-6 py-2">
-                
+
                 <div className="w-full max-w-md bg-slate-50 border border-dp-border rounded-xl p-3.5 flex items-center justify-between shadow-sm">
                   <div className="flex items-center space-x-3">
-                    <button 
+                    <button
                       onClick={() => setSoundActive(!soundActive)}
                       className="p-2 rounded-lg bg-dp-lightBlue text-dp-blue hover:bg-dp-blue hover:text-white transition"
                       title="Toggle WhatsApp Audio Chime"
@@ -1119,8 +756,8 @@
                       <span className="text-xs font-mono font-bold text-dp-navy">{calculateTotalPressure()} pt</span>
                     </div>
                     <div className="w-20 bg-slate-200 h-2 rounded-full overflow-hidden">
-                      <div 
-                        className="bg-dp-navy h-full transition-all duration-300" 
+                      <div
+                        className="bg-dp-navy h-full transition-all duration-300"
                         style={{ width: `${Math.min(100, (calculateTotalPressure() / 80) * 100)}%` }}
                       />
                     </div>
@@ -1134,7 +771,7 @@
                   </div>
 
                   <div className="bg-[#EFEAE2] rounded-[2.5rem] overflow-hidden flex flex-col h-[600px] relative pt-7 border border-slate-700">
-                    
+
                     <div className="bg-[#075E54] text-white px-4 py-3 flex items-center justify-between shadow-md z-10">
                       <div className="flex items-center space-x-2.5">
                         <div className="w-9 h-9 rounded-full bg-slate-300 flex items-center justify-center font-bold text-xs text-slate-800 font-heading">
@@ -1146,12 +783,12 @@
                         </div>
                       </div>
                       <span className="text-[10px] bg-emerald-800 text-emerald-100 px-2 py-0.5 rounded font-mono">
-                        Beat {currentBeatIdx + 1}/6
+                        Beat {currentBeatIdx + 1}/{activeScenes.length}
                       </span>
                     </div>
 
                     <div ref={chatContainerRef} className="flex-1 overflow-y-auto p-4 space-y-3 custom-scrollbar bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:16px_16px]">
-                      
+
                       {currentScene.interface === 'phone' && (
                         <div className="space-y-3">
                           {currentScene.nodes.slice(0, currentNodeIdx + 1).map((node, idx) => {
@@ -1168,8 +805,8 @@
                                 <div key={idx} className={`flex flex-col ${isHer ? 'items-end' : 'items-start'} space-y-1`}>
                                   {!isHer && <span className="text-[10px] text-slate-500 px-1 font-medium">{node.from}</span>}
                                   <div className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-xs shadow-xs ${
-                                    isHer 
-                                      ? 'bg-[#DCF8C6] text-slate-900 rounded-br-none' 
+                                    isHer
+                                      ? 'bg-[#DCF8C6] text-slate-900 rounded-br-none'
                                       : 'bg-white text-slate-900 rounded-bl-none'
                                   }`}>
                                     <p className="leading-relaxed">{node.text}</p>
@@ -1199,8 +836,8 @@
                                             handleNextNode();
                                           }}
                                           className={`w-full text-left p-2.5 rounded-xl text-xs font-medium transition-all ${
-                                            isGreyedOut 
-                                              ? 'bg-slate-100 text-slate-400 cursor-not-allowed line-through' 
+                                            isGreyedOut
+                                              ? 'bg-slate-100 text-slate-400 cursor-not-allowed line-through'
                                               : 'bg-emerald-50 hover:bg-emerald-600 hover:text-white border border-emerald-200'
                                           }`}
                                         >
@@ -1319,8 +956,8 @@
                               if (reduceBlameComments && node.stance === 'blame') return null;
                               return (
                                 <div key={idx} className={`p-2.5 rounded-lg border text-xs space-y-1 bg-white ${
-                                  node.stance === 'blame' 
-                                    ? 'border-red-200 bg-red-50/50 text-red-900' 
+                                  node.stance === 'blame'
+                                    ? 'border-red-200 bg-red-50/50 text-red-900'
                                     : node.stance === 'counter'
                                     ? 'border-blue-200 bg-blue-50/50 text-blue-900'
                                     : 'border-slate-200 text-slate-800'
@@ -1345,19 +982,25 @@
                     </div>
 
                     <div className="bg-[#F0F0F0] px-3 py-2.5 flex items-center justify-between border-t border-slate-300 z-10">
-                      <button
-                        onClick={handleNextNode}
-                        className="w-full py-2.5 rounded-full bg-[#075E54] hover:bg-[#064e46] text-white text-xs font-bold shadow transition flex items-center justify-center space-x-1.5"
-                      >
-                        <span>
-                          {currentNodeIdx < currentScene.nodes.length - 1 
-                            ? 'Continue reading' 
-                            : currentBeatIdx < activeScenes.length - 1 
-                            ? 'Proceed to Next Chapter' 
-                            : 'View Case Summary'}
-                        </span>
-                        <ChevronRight className="w-3.5 h-3.5" />
-                      </button>
+                      {hasChoiceAtCurrentNode ? (
+                        <div className="w-full text-center text-[11px] font-semibold text-emerald-800 py-1.5">
+                          Select a reply option above to continue
+                        </div>
+                      ) : (
+                        <button
+                          onClick={handleNextNode}
+                          className="w-full py-2.5 rounded-full bg-[#075E54] hover:bg-[#064e46] text-white text-xs font-bold shadow transition flex items-center justify-center space-x-1.5"
+                        >
+                          <span>
+                            {currentNodeIdx < currentScene.nodes.length - 1
+                              ? 'Continue reading'
+                              : currentBeatIdx < activeScenes.length - 1
+                              ? 'Proceed to Next Chapter'
+                              : 'View Case Summary'}
+                          </span>
+                          <ChevronRight className="w-3.5 h-3.5" />
+                        </button>
+                      )}
                     </div>
 
                   </div>
@@ -1366,149 +1009,134 @@
               </div>
             )}
 
-            {/* ==================== CASE FINALE ==================== */}
+            {/* ==================== FINALE ==================== */}
             {currentRoute === 'finale' && (
-              <div className="max-w-xl mx-auto bg-white border border-dp-border rounded-3xl p-6 sm:p-10 shadow-xl text-center space-y-6 my-4">
-                <div className="inline-flex p-4 rounded-2xl bg-dp-lightBlue text-dp-blue">
-                  <Scale className="w-10 h-10" />
-                </div>
-
-                <div className="space-y-3">
-                  <h2 className="text-2xl font-heading font-extrabold text-dp-navy">
-                    {selectedCharacter.name} is not the only one.
-                  </h2>
-                  <p className="text-xs sm:text-sm text-dp-mutedText leading-relaxed">
-                    She was killed not because of a private mistake, but because systemic doors closed on her at every turn. Gender-based violence in Nigeria is fueled by systemic silence and institutional non-response.
-                  </p>
-                </div>
-
-                <div className="bg-slate-50 border border-dp-border rounded-2xl p-5 text-left space-y-2.5 text-xs sm:text-sm">
-                  <span className="text-dp-navy font-bold uppercase tracking-wider block text-[10px]">
-                    Systemic Audit for {selectedCharacter.name}
+              <div className="max-w-3xl mx-auto space-y-6 py-4">
+                <div className="border border-dp-border rounded-2xl p-6 sm:p-8 bg-white space-y-4 shadow-sm">
+                  <span className="text-xs font-bold uppercase tracking-wider text-dp-blue">
+                    Scenario Reflection · {selectedCharacter.name}
                   </span>
-                  <div className="flex justify-between text-dp-darkText">
-                    <span>Total Accumulated Pressure:</span>
-                    <strong className="text-dp-crimson font-mono">{calculateTotalPressure()} points</strong>
+                  <h2 className="text-2xl sm:text-3xl font-heading font-extrabold text-dp-navy">
+                    Patterns Before the Tragedy
+                  </h2>
+                  <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
+                    In {selectedCharacter.name}’s timeline, escalation rarely begins with an isolated event—it builds through isolation, normalized control, and closed doors when help is sought.
+                  </p>
+                  <div className="bg-slate-50 border border-dp-border rounded-xl p-4 text-xs text-slate-700 space-y-1">
+                    <div><strong>Total Pressure Recorded:</strong> {calculateTotalPressure()} points</div>
+                    <div><strong>Support Doors Encountered:</strong> {doorsLog.length}</div>
                   </div>
-                  <div className="flex justify-between text-dp-darkText">
-                    <span>Support Doors Attempted:</span>
-                    <strong className="text-dp-navy">{doorsLog.length} doors</strong>
+                  <div className="flex flex-wrap gap-3 pt-2">
+                    <button
+                      onClick={() => setCurrentRoute('choose')}
+                      className="px-4 py-2.5 rounded-xl bg-dp-navy hover:bg-dp-blue text-white text-xs font-bold transition"
+                    >
+                      Explore Another Scenario
+                    </button>
+                    <button
+                      onClick={() => setSupportModalOpen(true)}
+                      className="px-4 py-2.5 rounded-xl bg-dp-lightBlue hover:bg-blue-100 text-dp-navy text-xs font-bold transition border border-dp-border"
+                    >
+                      View Support Helplines
+                    </button>
                   </div>
                 </div>
+              </div>
+            )}
 
-                <div className="space-y-3 pt-2">
-                  <button
-                    onClick={() => setCurrentRoute('data-story')}
-                    className="w-full py-4 rounded-xl bg-dp-navy hover:bg-dp-blue text-white font-heading font-bold text-xs sm:text-sm shadow transition flex items-center justify-center space-x-2"
+            {/* ==================== DATA STORY ==================== */}
+            {currentRoute === 'data-story' && (
+              <div className="space-y-6">
+                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-dp-border pb-5">
+                  <div>
+                    <h2 className="text-2xl sm:text-3xl font-heading font-extrabold text-dp-navy">
+                      Data Story
+                    </h2>
+                    <p className="text-sm text-dp-mutedText mt-1">
+                      Source file: <code className="text-xs bg-slate-100 px-2 py-0.5 rounded text-dp-navy font-semibold">{DATA_STORY_PATH}</code>
+                    </p>
+                  </div>
+                  <a
+                    href={DATA_STORY_PATH}
+                    className="px-4 py-2.5 rounded-xl bg-dp-navy hover:bg-dp-blue text-white text-xs font-bold transition inline-flex items-center space-x-2 self-start sm:self-auto"
                   >
-                    <FileText className="w-4 h-4" />
-                    <span>Read Femicide Data Story & Report</span>
-                  </button>
+                    <span>Open {DATA_STORY_PATH}</span>
+                    <ChevronRight className="w-4 h-4" />
+                  </a>
+                </div>
 
-                  <button
-                    onClick={() => setCurrentRoute('choose')}
-                    className="w-full py-3.5 rounded-xl bg-dp-lightBlue text-dp-blue font-semibold text-xs sm:text-sm hover:bg-blue-100 transition flex items-center justify-center space-x-2"
-                  >
-                    <RotateCcw className="w-4 h-4" />
-                    <span>Play as Another Character</span>
-                  </button>
+                <div className="border border-dp-border rounded-2xl overflow-hidden bg-slate-50 shadow-sm">
+                  <div className="px-4 py-2.5 bg-white border-b border-dp-border flex items-center justify-between text-xs text-dp-mutedText">
+                    <span>Embedded Report View</span>
+                    <span className="font-mono">{DATA_STORY_PATH}</span>
+                  </div>
+                  <iframe
+                    src={DATA_STORY_PATH}
+                    title="Data Story - No Reason Enough"
+                    className="w-full h-[680px] bg-white"
+                  />
                 </div>
               </div>
             )}
 
           </main>
 
-          {/* ==================== DISCLAIMER POPUP MODAL ==================== */}
+          {/* CONTENT WARNING MODAL */}
           {disclaimerOpen && (
-            <div className="fixed inset-0 z-50 bg-dp-navy/60 backdrop-blur-sm flex items-center justify-center p-4">
-              <div className="w-full max-w-lg bg-white border border-dp-border rounded-3xl p-6 sm:p-8 space-y-5 shadow-2xl relative">
-                <button
-                  onClick={() => setDisclaimerOpen(false)}
-                  className="absolute top-4 right-4 p-2 rounded-full hover:bg-slate-100 text-dp-mutedText hover:text-dp-navy"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-
-                <div className="flex items-center space-x-3 text-dp-navy">
-                  <AlertTriangle className="w-7 h-7 text-dp-crimson" />
-                  <div>
-                    <h3 className="text-xl font-heading font-bold text-dp-navy">Project Disclaimer Project</h3>
-                    <p className="text-xs text-dp-mutedText">Dataphyte Femicide Reporting Series</p>
-                  </div>
+            <div className="fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4">
+              <div className="bg-white border border-dp-border rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-xl">
+                <div className="flex items-center space-x-2 text-dp-crimson font-heading font-extrabold text-base">
+                  <AlertTriangle className="w-5 h-5" />
+                  <span>Content Notice</span>
                 </div>
-
-                <div className="bg-slate-50 border border-dp-border rounded-2xl p-4 text-xs sm:text-sm text-dp-darkText space-y-3 leading-relaxed">
-                  <p>
-                    <strong>Sensitive Content Notice:</strong> This interactive  models real patterns of intimate partner control, stalking, and institutional non-response in Nigeria.
-                  </p>
-                  <ul className="list-disc list-inside space-y-1 text-dp-mutedText text-xs">
-                    <li><strong>No physical violence or graphic injury is depicted.</strong> Scenarios cut away prior to any harm.</li>
-                    <li>Personas are composite profiles built from legal research, public records, and advocacy data.</li>
-                    <li>Designed strictly for advocacy, policy awareness, and empirical research.</li>
-                  </ul>
+                <p className="text-sm text-slate-700 leading-relaxed">
+                  This interactive experience depicts themes of emotional control, harassment, domestic abuse, and gender-based violence. Please proceed at your comfort level.
+                </p>
+                <div className="flex justify-end gap-3 pt-2">
+                  <button
+                    onClick={() => setSupportModalOpen(true)}
+                    className="px-4 py-2 rounded-xl border border-dp-border text-xs font-bold text-dp-navy hover:bg-slate-50"
+                  >
+                    Helplines
+                  </button>
+                  <button
+                    onClick={() => setDisclaimerOpen(false)}
+                    className="px-4 py-2 rounded-xl bg-dp-navy hover:bg-dp-blue text-white text-xs font-bold"
+                  >
+                    Continue
+                  </button>
                 </div>
-
-                <button
-                  onClick={() => {
-                    setDisclaimerOpen(false);
-                    setCurrentRoute('choose');
-                  }}
-                  className="w-full py-3.5 rounded-xl bg-dp-navy hover:bg-dp-blue text-white font-heading font-bold text-xs sm:text-sm transition shadow"
-                >
-                  Enter Simulation
-                </button>
               </div>
             </div>
           )}
 
-          {/* ==================== CRISIS HELPLINES MODAL ==================== */}
+          {/* HELPLINES MODAL */}
           {supportModalOpen && (
-            <div className="fixed inset-0 z-50 bg-dp-navy/60 backdrop-blur-sm flex items-center justify-center p-4">
-              <div className="w-full max-w-lg bg-white border border-dp-border rounded-2xl p-6 space-y-5 max-h-[85vh] overflow-y-auto shadow-2xl relative">
-                <button
-                  onClick={() => setSupportModalOpen(false)}
-                  className="absolute top-4 right-4 p-2 rounded-full hover:bg-slate-100 text-dp-mutedText hover:text-dp-navy"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-
-                <div className="space-y-1">
-                  <div className="flex items-center space-x-2 text-dp-navy font-heading font-bold text-lg">
-                    <Shield className="w-5 h-5 text-dp-blue" />
-                    <span>Verified Crisis Support (Nigeria)</span>
-                  </div>
-                  <p className="text-xs text-dp-mutedText">
-                    If you or someone you know requires emergency assistance or legal counsel:
-                  </p>
+            <div className="fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4">
+              <div className="bg-white border border-dp-border rounded-2xl max-w-xl w-full p-6 space-y-4 shadow-xl max-h-[85vh] overflow-y-auto custom-scrollbar">
+                <div className="flex items-center justify-between border-b border-dp-border pb-3">
+                  <h3 className="font-heading font-extrabold text-lg text-dp-navy">Support & Response Helplines</h3>
+                  <button
+                    onClick={() => setSupportModalOpen(false)}
+                    className="p-1.5 rounded-lg text-dp-mutedText hover:text-dp-navy"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
                 </div>
 
                 <div className="space-y-3">
-                  {VERIFIED_RESOURCES.map((res, i) => (
-                    <div key={i} className="bg-slate-50 border border-dp-border rounded-2xl p-4 space-y-2 text-xs">
-                      <div className="flex items-center justify-between">
-                        <h5 className="font-bold text-dp-navy">{res.name}</h5>
-                        <span className="text-[10px] text-dp-mutedText font-mono">{res.location}</span>
-                      </div>
-                      <p className="text-dp-darkText">{res.services}</p>
-                      <div className="flex items-center justify-between pt-2 border-t border-dp-border text-[11px]">
-                        <a href={`tel:${res.phone}`} className="text-dp-blue font-mono font-bold flex items-center space-x-1">
-                          <PhoneCall className="w-3.5 h-3.5" />
-                          <span>{res.phone}</span>
-                        </a>
-                        <span className="text-dp-mutedText">{res.web}</span>
-                      </div>
+                  {VERIFIED_RESOURCES.map((res, idx) => (
+                    <div key={idx} className="border border-dp-border rounded-xl p-4 space-y-1">
+                      <div className="font-bold text-sm text-dp-navy">{res.name}</div>
+                      <div className="text-xs font-semibold text-dp-blue">{res.phone} · {res.location}</div>
+                      <div className="text-xs text-slate-700">{res.services}</div>
+                      <div className="text-xs text-dp-mutedText">{res.web}</div>
                     </div>
                   ))}
                 </div>
               </div>
             </div>
           )}
-
-          {/* FOOTER */}
-          <footer className="w-full border-t border-dp-border py-6 text-center text-xs text-dp-mutedText bg-white mt-8 space-y-1">
-            <p className="font-heading font-bold text-dp-navy">Dataphyte Media & Research Initiative</p>
-            <p>Data-driven reporting for governance, accountability, and public safety.</p>
-          </footer>
 
         </div>
       );
